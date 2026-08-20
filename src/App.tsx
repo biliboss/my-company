@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Button, Card, CardContent } from "@heroui/react";
+import { FoldNav } from "./foldnav";
 import { GraphStory } from "./GraphStory";
 
 type Theme = "aura" | "tokyo";
@@ -8,6 +9,7 @@ const family: Array<[string, string, string, string]> = [
   ["MY — O SISTEMA", "Sistema operacional pessoal local-first", "Pastas e contratos como arquitetura", "https://biliboss.github.io/my/"],
   ["MY-GRAPH — A RADIOGRAFIA", "Desenha quem depende de quem, lido do código", "Código ruim parece bagunçado; código bom, organizado", "https://biliboss.github.io/my-graph/"],
   ["MY-COMPANY — A TEORIA", "Os três processos de que toda empresa depende", "A landing veio antes do projeto — de propósito", "https://biliboss.github.io/my-company/"],
+  ["MY-KANBAN — O QUADRO", "O mesmo conjunto de cards, várias perguntas", "A coluna é uma query, não uma gaveta", "https://biliboss.github.io/my-kanban/"],
 ];
 
 function Arrow({ down = false }: { down?: boolean }) {
@@ -29,6 +31,7 @@ function App() {
     <main>
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
+      <FoldNav />
       <nav className="nav shell" aria-label="Navegação principal">
         <a className="brand" href="#top" aria-label="my-company, início">
           <span className="brand-mark">c</span><span>my-company</span>
@@ -48,7 +51,7 @@ function App() {
         </div>
       </nav>
 
-      <header className="hero shell" id="top">
+      <header className="hero shell" id="top" data-fold>
         <div className="eyebrow"><span className="pulse" /> landing antes do produto · open source · família my</div>
         <h1>Toda empresa depende de<br /><em>três processos.</em></h1>
         <p className="hero-line">O resto é variação.</p>
@@ -72,6 +75,8 @@ function App() {
         </div>
       </header>
 
+      {/* Sem `data-fold` aqui: os marcadores da própria GraphStory já param
+          nesta altura, e dois stops no mesmo y custam duas teclas pro mesmo lugar. */}
       <section id="teoria" aria-label="A teoria, desenhada">
         <GraphStory theme={theme} />
       </section>
@@ -87,7 +92,7 @@ function App() {
         <div>SELL WHAT YOU DELIVER <b>✦</b> DELIVER WHAT YOU SOLD <b>✦</b> BE LOVED FOR WHAT YOU DELIVERED <b>✦</b> LANDING BEFORE PRODUCT <b>✦</b> SELL WHAT YOU DELIVER <b>✦</b> DELIVER WHAT YOU SOLD <b>✦</b> BE LOVED FOR WHAT YOU DELIVERED <b>✦</b> LANDING BEFORE PRODUCT <b>✦</b></div>
       </section>
 
-      <section className="shell section problem">
+      <section className="shell section problem" data-fold>
         <div className="section-kicker">02 / o problema real</div>
         <div className="split-heading">
           <h2>Empresas não morrem<br />de falta de ideia.</h2>
@@ -121,7 +126,7 @@ function App() {
         </div>
       </section>
 
-      <section className="shell section principle" id="linhagem">
+      <section className="shell section principle" id="linhagem" data-fold>
         <div className="principle-mark">“</div>
         <blockquote>Hipster desenha. Hustler vende.<br /><em>Hacker constrói.</em></blockquote>
         <p>
@@ -133,14 +138,14 @@ function App() {
         </p>
       </section>
 
-      <section className="fit-section" id="familia">
+      <section className="fit-section" id="familia" data-fold>
         <div className="shell section fit-grid">
           <div>
             <div className="section-kicker">03 / da mesma família</div>            <h2>my-company é<br />a teoria.</h2>
             <p className="lead">A família my pratica o que prega: esta página é o primeiro artefato do projeto — versionada, aberta, e anterior ao produto.</p>
             <a href="https://biliboss.github.io/my/" target="_blank" rel="noreferrer" className="family-link">Conhecer a família <Arrow /></a>
           </div>
-          <div className="fit-columns three">
+          <div className="fit-columns four">
             {family.map(([name, line1, line2, url]) => (
               <div className="fit-column fam" key={name}>
                 <span>{name}</span>
@@ -153,7 +158,7 @@ function App() {
         </div>
       </section>
 
-      <section className="shell final-cta">
+      <section className="shell final-cta" data-fold>
         <span className="section-kicker">A PÁGINA É O PRIMEIRO ARTEFATO</span>
         <h2>Comece pela promessa.<br />O projeto nasce em público.</h2>
         <p>my-company começou como esta landing — antes do primeiro processo escrito. A teoria vira método aqui, commit a commit.</p>

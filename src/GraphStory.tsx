@@ -143,6 +143,11 @@ function themeStyle(): cytoscape.StylesheetJson {
   ];
 }
 
+/** Quanto de rolagem cada passo ocupa, e a janela útil que sobra: a dobra é
+ *  `sticky`, então o progresso corre por `offsetHeight - innerHeight`. */
+const STEP_VH = 110;
+const SPAN_VH = STEPS.length * STEP_VH - 100;
+
 export function GraphStory({ theme }: { theme: string }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -248,7 +253,21 @@ export function GraphStory({ theme }: { theme: string }) {
   const s = STEPS[step];
 
   return (
-    <div className="story" ref={sectionRef} style={{ height: `${STEPS.length * 110}vh` }}>
+    <div className="story" ref={sectionRef} style={{ height: `${STEPS.length * STEP_VH}vh` }}>
+      {/* Marcadores de dobra: sem eles o `j` pularia a demonstração inteira.
+          A altura vem da MESMA fórmula que o scroll usa pra escolher o passo —
+          espaçar "de 110vh em 110vh" parece equivalente e não é: o passo é medido
+          contra `offsetHeight - innerHeight`, e as duas contas divergem perto do
+          fim, pulando um passo inteiro. */}
+      {STEPS.map((_, i) => (
+        <span
+          key={i}
+          data-fold
+          aria-hidden="true"
+          className="fold-stop"
+          style={{ top: `${SPAN_VH * ((i + 0.5) / STEPS.length)}vh` }}
+        />
+      ))}
       <div className="story-sticky">
         <div className="story-canvas" ref={canvasRef} />
         <div className="story-caption" aria-live="polite">

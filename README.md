@@ -34,6 +34,7 @@ The question is ours.
 | [my](https://github.com/biliboss/my) | the system — a local-first personal operating system |
 | [my-graph](https://github.com/biliboss/my-graph) | the x-ray — draws what depends on what, read straight from the code |
 | **my-company** | the theory — the three processes every company depends on |
+| [my-kanban](https://github.com/biliboss/my-kanban) | the board — one set of cards, every question |
 
 ## Develop
 
